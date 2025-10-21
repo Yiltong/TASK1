@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project1</title>
+
+<link href="./style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="./contact.html" class="active" data-page="contact">Contact</a></li>
+    <li><a href="./about.html" data-page="about">About</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="page active">
+    <h1>Contact Us</h1>
+    <form id="contactForm" novalidate>
+      <div>
+        <label>Full Name *</label>
+        <input type="text" id="name">
+        <small class="error-message" id="nameError"></small>
+      </div>
+
+      <div>
+        <label>Email *</label>
+        <input type="email" id="email">
+        <small class="error-message" id="emailError"></small>
+      </div>
+
+      <div>
+        <label>Subject *</label>
+        <input type="text" id="subject">
+        <small class="error-message" id="subjectError"></small>
+      </div>
+
+      <div>
+        <label>Message *</label>
+        <textarea id="message" rows="5"></textarea>
+        <small class="error-message" id="messageError"></small>
+      </div>
+
+      <button type="submit">Send</button>
+    </form>
+
+    <div id="successMsg" class="success-message">Message sent successfully!</div>
+  </section>
+
+  <script>
+
+{% comment %} const links = document.querySelectorAll('nav a'); {% endcomment %}
+const form = document.getElementById('contactForm');
+const successMsg = document.getElementById('successMsg');
+
+{% comment %} links.forEach(link => link.onclick = e => {
+  e.preventDefault();
+  const target = link.dataset.page;
+  pages.forEach(p => p.classList.toggle('active', p.id === target));
+  links.forEach(l => l.classList.toggle('active', l === link));
+  history.pushState({page: target}, '', `#${target}`);
+});
+
+addEventListener('popstate', e => {
+  const page = e.state?.page || 'contact';
+  pages.forEach(p => p.classList.toggle('active', p.id === page));
+  links.forEach(l => l.classList.toggle('active', l.dataset.page === page));
+}); {% endcomment %}
+
+form.onsubmit = e => {
+  e.preventDefault();
+  successMsg.classList.remove('show');
+  const fields = ['name','email','subject','message'];
+  let valid = true;
+
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    const err = document.getElementById(id+'Error');
+    const val = el.value.trim();
+    el.classList.remove('error');
+    err.textContent = '';
+
+    if(!val){
+      err.textContent = 'This field is required.';
+      err.classList.add('show');
+      el.classList.add('error');
+      valid = false;
+    } else if(id==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      err.textContent = 'Enter a valid email.';
+      err.classList.add('show');
+      el.classList.add('error');
+      valid = false;
+    } else {
+      err.classList.remove('show');
+    }
+  });
+
+  if(valid){
+    form.reset();
+    successMsg.classList.add('show');
+    setTimeout(()=>successMsg.classList.remove('show'),4000);
+  }
+};
+</script>
+</main>
+</body>
+</html>
